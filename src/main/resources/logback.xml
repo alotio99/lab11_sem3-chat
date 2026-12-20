@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- вывод в консоль: все сообщения уровня INFO и выше -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- запись в файл: только WARN и ERROR -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>errors.log</file>
+        <append>true</append>
+        <!-- фильтр пропускает только уровень WARN и выше -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <encoder>
+            <pattern>%date %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- корневой логгер: уровень INFO, пишем и в консоль, и в файл -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
